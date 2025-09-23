@@ -2,6 +2,7 @@ dnf module disable nodejs -y
 dnf module enable nodejs:20 -y
 
 dnf install nodejs -y
+cp cart.service /etc/systemd/system/cart.service
 
 useradd roboshop
 
@@ -15,7 +16,7 @@ unzip /tmp/cart.zip
 cd /app
 npm install
 
-cp cart.service /etc/systemd/system/cart.service
+
 
 systemctl daemon-reload
 systemctl enable cart
